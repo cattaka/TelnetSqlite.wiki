@@ -74,6 +74,47 @@ A value of 12080 when generating a serverThread is the port number of the server
 Please change the appropriate value if necessary. 
 It is using reflection in order to avoid a compilation error in the release build.
 
+### Execute the telnet and run SQL via small program 
+
+Start the application, to telnet from your PC. 
+Connection There are two ways to do this. 
+
+The first is how to specify the device IP address. After examining the IP address at the adb shell netcfg command, run the following command. 
+
+`` `bash 
+$ telnet <IP address of the machine> <Port number specified above>
+`` `
+
+The second method is to connect on localhost it via the adb forward command. Better here is useful because it connects the device with the USB normally. 
+
+```bash 
+$ adb forward tcp:<Port number specified above> tcp:<Port number specified above>
+$ telnet localhost <Port number specified above>
+```
+
+Once you have successfully connected telnet, you can specify the (that the database name specified in the constructor of SQLiteOpenHelper) database file name that you want to open in the first line. It is run as it is and press Enter to write a SQL later. 
+
+```bash
+$ telnet ctk070 12080
+Trying 192.168.3.70...
+Connected to ctk070.xxx.yyyy.
+Escape character is '^]'.
+data.db                       <-Enter the database file name
+S
+$
+select * from checkListItem   <-Enter SQL and run
+S5
++id,entryId,sort,label        <-Column names in the table(+ is attached to the top)
+-1,1,1,財布                    <-The data in the table(- is attached to the beginning)
+-2,1,2,鍵
+-3,1,3,携帯電話
+-4,1,4,手帳
+-5,1,5,名刺
+
+$
+```
+
+
 ## Using the GUI tools 
 
 You can connect with telnet it can be useful, but it is hard to see molding also because it is not. There is a SQL editor GUI called [RdbAssistant]https://github.com/cattaka/RdbAssistant/releases) was corresponding Fortunately. Order to operate as a Java application, this SQL editor will work anywhere if environment where there is a Java runtime. 
