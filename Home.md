@@ -81,9 +81,9 @@ Connection There are two ways to do this.
 
 The first is how to specify the device IP address. After examining the IP address at the adb shell netcfg command, run the following command. 
 
-`` `bash 
+```bash 
 $ telnet <IP address of the machine> <Port number specified above>
-`` `
+```
 
 The second method is to connect on localhost it via the adb forward command. Better here is useful because it connects the device with the USB normally. 
 
