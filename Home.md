@@ -40,9 +40,9 @@ Let's take a look one by one.
 
 Add the following line to the dependancies of build.gradle. 
 
-`` `groovy 
+```groovy 
      debugCompile 'net.cattaka: telnetsqlite: 1.0.0' 
-`` `
+```
 
 You should use debugCompile because it is only for debugging purposes. 
 Please keep in mind that if you use "compile" instead of "debugCompile", it would be included in the release build. 
