@@ -82,8 +82,11 @@ You can connect with telnet it can be useful, but it is hard to see molding also
 
 Let's make the connection information for the first time you start. Select the TelnetSqlite types of connection, please enter it is not wrong host name, port number, and database name. 
 
+![](https://raw.githubusercontent.com/cattaka/TelnetSqlite/master/wiki/wiki_1.png)
+
 After you create the connection information, please press the Connect button to start. You will see input screen of SQL if you succeed to connect. You can just run the SQL, also browse the column name and a list of the table here. 
 
+![](https://raw.githubusercontent.com/cattaka/TelnetSqlite/master/wiki/wiki_2.png)
 
 ## Conclusion 
 
